@@ -1,0 +1,42 @@
+no-permission: "&cУ вас нет прав на использование этой команды!"
+player-only: "&cЭта команда доступна только игрокам!"
+unknown-job: "&cНеизвестная работа: &e{job}"
+unknown-command: "&cНеизвестная команда. Используйте &e/jobs help"
+
+salary-nothing-collected: "&eУ вас нет собранных культур для продажи."
+salary-no-items: "&eВ вашем инвентаре не осталось предметов для сдачи."
+salary-success: "&aВы продали &e{count} &aпредм. и получили &e{money} &aмонет!"
+salary-fail: "&cНе удалось выплатить зарплату. Обратитесь к администратору."
+
+edit-usage: "&cИспользование: /jobs edit <farmer|miner>"
+edit-mode-on: "&aРежим добавления точек включён! Кликните ЛКМ по блоку, чтобы добавить его координаты в конфиг."
+edit-mode-hint: "&7Напишите команду снова, чтобы выключить режим."
+edit-mode-off: "&cРежим добавления точек выключен."
+
+reload-success: "&aКонфигурация перезагружена."
+
+help-header: "&6=== kJobs ==="
+help-salary: "&e/jobs salary &7— продать собранный урожай"
+help-edit: "&e/jobs edit <farmer|miner> &7— (admin) добавить блоки"
+help-reload: "&e/jobs reload &7— (admin) перезагрузить конфиг"
+help-zone: "&e/jobs zone <pos1|pos2|complete> &7— (admin) добавить зону"
+
+farmer-not-mature: "&eЭта культура ещё не созрела и не может быть собрана."
+farmer-collected: "&aВы собрали &e{item}&a."
+farmer-inventory-full: "&eИнвентарь переполнен! Предмет выпал на землю."
+farmer-actionbar: "&e{item} &a+{value}$ &7| Собрано: &e{total}"
+
+berry-rmc-only: "&eЯгодный куст нельзя ломать — собирайте ягоды правой кнопкой мыши!"
+
+crop-locked: "&cВы не можете взаимодействовать с культурами до продажи! Используйте &e/jobs salary&c."
+
+point-added: "&aБлок добавлен в конфиг: &e{location}"
+point-exists: "&cЭтот блок уже есть в конфиге: &e{location}"
+block-protected: "&cВы не можете ставить блоки на этом месте — здесь находится точка работы!"
+
+zone-usage: "&cИспользование: /jobs zone <pos1|pos2|complete <farmer|miner>>"
+zone-pos1-set: "&aПозиция 1 установлена: &e{location}"
+zone-pos2-set: "&aПозиция 2 установлена: &e{location}"
+zone-complete-success: "&aГотово! Найдено и добавлено &e{count} &aблоков в зоне."
+zone-complete-no-pos: "&cСначала задайте обе позиции: &e/jobs zone pos1 &cи &e/jobs zone pos2"
+zone-different-worlds: "&cОбе позиции должны находиться в одном мире!"

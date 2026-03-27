@@ -1,0 +1,28 @@
+name: kJobs
+version: '${project.version}'
+main: vv0ta3fa9.plugin.kJobs.KJobs
+api-version: '1.21'
+description: Fully configurable custom enchantments plugin
+author: vv0ta3fa9
+website: https://github.com/vv0ta3fa9
+
+softdepend: [Vault, PlaceholderAPI, WorldGuard]
+
+commands:
+  jobs:
+    description: Main kJobs command
+    usage: /jobs <help|reload|edit|salary|zone>
+    aliases: [kjobs, job]
+    permission: kjobs.use
+
+permissions:
+  kjobs.use:
+    description: Allow using /jobs salary
+    default: true
+  kjobs.admin:
+    description: Allows all admin commands
+    default: op
+    children:
+      kjobs.use: true
+      kjobs.reload: true
+      kjobs.edit: true
