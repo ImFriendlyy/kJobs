@@ -78,14 +78,12 @@ public class SalaryService {
                         plugin.getConfigManager().COLORIZER.colorize(sub)
                 );
 
-                if (plugin.getConfigManager().getConfig().getBoolean("effects.enabled")) {
-                    String soundName = plugin.getConfigManager().getConfig()
-                            .getString("effects.sound", "ENTITY_EXPERIENCE_ORB_PICKUP");
-                    try {
-                        player.getWorld().playSound(player.getLocation(),
-                                Sound.valueOf(soundName), 0.5f, 0.5f);
-                    } catch (IllegalArgumentException ignored) {
-                    }
+                if (!plugin.getConfigManager().getConfig().getString("sounds.salary").isEmpty()) {
+                    player.getWorld().playSound(
+                            player.getLocation(),
+                            plugin.getConfigManager().getConfig().getString("sounds.salary"),
+                            0.5f, 0.8f
+                    );
                 }
             }
         } else {

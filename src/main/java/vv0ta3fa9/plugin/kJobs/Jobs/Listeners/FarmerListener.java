@@ -16,6 +16,7 @@ import vv0ta3fa9.plugin.kJobs.KJobs;
 
 import java.util.HashSet;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 
 public class FarmerListener implements Listener {
@@ -69,7 +70,13 @@ public class FarmerListener implements Listener {
                                 plugin.getConfigManager().getConfig().getString("titles.no.subtitle", ""))
                 );
             }
-            player.getWorld().playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.5f, 0.8f);
+            if (!plugin.getConfigManager().getConfig().getString("sounds.not-mature").isEmpty()) {
+                player.getWorld().playSound(
+                        player.getLocation(),
+                        plugin.getConfigManager().getConfig().getString("sounds.not-mature"),
+                        0.5f, 0.8f
+                );
+            }
             return;
         }
 
@@ -136,7 +143,16 @@ public class FarmerListener implements Listener {
                                 plugin.getConfigManager().getConfig().getString("titles.no.subtitle", ""))
                 );
             }
-            player.getWorld().playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.5f, 0.8f);
+            if (!plugin.getConfigManager().getConfig().getString("sounds.not-mature").isEmpty()) {
+                player.getWorld().playSound(
+                        player.getLocation(),
+                        Objects.requireNonNull(
+                                plugin.getConfigManager().getConfig().getString("sounds.not-mature")
+                        ),
+                        0.5f, 0.8f
+                );
+            }
+
             return;
         }
 
@@ -173,19 +189,19 @@ public class FarmerListener implements Listener {
     }
 
     private void spawnEffects(Player player, Location blockLocation) {
-        String particleName = plugin.getConfigManager().getConfig()
-                .getString("effects.particle", "HAPPY_VILLAGER");
         try {
             blockLocation.getWorld().spawnParticle(
-                    Particle.valueOf(particleName), blockLocation, 30, 0.5, 0.5, 0.5, 0.1);
-        } catch (IllegalArgumentException ignored) {
-        }
-        if (plugin.getConfigManager().getConfig().getBoolean("effects.enabled")) {
-            String soundName = plugin.getConfigManager().getConfig()
-                    .getString("effects.sound", "ENTITY_EXPERIENCE_ORB_PICKUP");
-            try {
-                player.getWorld().playSound(player.getLocation(), Sound.valueOf(soundName), 0.5f, 0.6f);
-            } catch (IllegalArgumentException ignored) {}
+                    Particle.valueOf(plugin.getConfigManager().getConfig().getString("effects.particle")),
+                    blockLocation, 30, 0.5, 0.5, 0.5, 0.1
+            );
+        } catch (IllegalArgumentException ignored) {}
+
+        if (!plugin.getConfigManager().getConfig().getString("sounds.pickup").isEmpty()) {
+            player.getWorld().playSound(
+                    player.getLocation(),
+                    plugin.getConfigManager().getConfig().getString("sounds.pickup"),
+                    0.5f, 0.8f
+            );
         }
     }
 
